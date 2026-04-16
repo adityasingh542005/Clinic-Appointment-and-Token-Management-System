@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clinic Queue System</title>
+
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-top: 20px;
+        }
+
+        h2 {
+            font-size: 30px;
+        }
+
+        .token {
+            font-size: 100px;
+            color: #00ffcc;
+            margin: 20px 0;
+        }
+
+        .waiting {
+            margin-top: 40px;
+            font-size: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🏥 Clinic Queue System</h1>
+
+<h2>Now Serving</h2>
+
+{% for token in tokens %}
+    {% if token.status == "Serving" %}
+        <div class="token">
+            Token {{ token.token_number }}
+        </div>
+    {% endif %}
+{% endfor %}
+
+<hr>
+
+<h2>Waiting List</h2>
+
+<div class="waiting">
+{% for token in tokens %}
+    {% if token.status == "Waiting" %}
+        <p>Token {{ token.token_number }} - Waiting</p>
+    {% endif %}
+{% endfor %}
+</div>
+
+</body>
+</html>
